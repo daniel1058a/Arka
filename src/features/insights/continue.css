@@ -1,0 +1,39 @@
+.library.continue-view { max-inline-size: var(--workspace-wide-max); }
+
+.continue-view .continue-list {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 33rem), 1fr));
+  gap: clamp(.65rem, 1.4cqi, 1.2rem);
+  margin-block-start: var(--space-6);
+  align-items: start;
+}
+
+.continue-list .continue-card {
+  grid-template-columns: clamp(3.5rem, 11cqi, 6.4rem) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(.55rem, 1.5cqi, 1.2rem);
+  padding: clamp(.65rem, 1.35cqi, 1.05rem);
+  background: var(--surface);
+}
+
+.continue-card h3 { font-size: clamp(1.05rem, 1.55cqi, 1.4rem); }
+.continue-card .content-card__body { gap: .4rem; }
+.continue-card .content-card__meta { color: var(--muted); }
+.continue-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .65rem; }
+.continue-card__status {
+  padding: .13rem .45rem;
+  border-radius: var(--radius-round);
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-size: var(--text-sm);
+}
+
+.continue-card__progress { display: grid; gap: var(--space-2); margin-block: .2rem; }
+.continue-card__progress .watch__counter { gap: .35rem; }
+.continue-card__progress .watch__counter > span {
+  flex: 1 1 8ch;
+  color: var(--text);
+  font-weight: var(--weight-strong);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.continue-card__progress .watch__progress { inline-size: 100%; block-size: .45rem; }

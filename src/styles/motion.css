@@ -1,0 +1,80 @@
+@keyframes view-enter { from { opacity: .82; } }
+/* A second name restarts the same fade without remounting persistent views. */
+@keyframes view-reenter { from { opacity: .82; } }
+@keyframes chart-enter { from { opacity: .76; } }
+@keyframes overlay-enter { from { opacity: .72; scale: var(--motion-overlay-scale); } }
+@keyframes backdrop-enter { from { opacity: .65; } }
+@keyframes disclosure-fade { from { opacity: .76; } }
+@keyframes disclosure-expand {
+  from { block-size: 0; opacity: .76; overflow: clip; }
+  to { block-size: auto; opacity: 1; overflow: clip; }
+}
+@keyframes description-expand {
+  from { block-size: var(--description-start); opacity: .82; overflow: clip; }
+  to { block-size: auto; opacity: 1; overflow: clip; }
+}
+@keyframes description-collapse {
+  from { block-size: var(--description-start); opacity: .82; overflow: clip; }
+  to { block-size: auto; opacity: 1; overflow: clip; }
+}
+
+:is(.content-card:is(:hover, :has(.content-card__title:focus-visible)) .content-card__top,
+  .continue-card:is(:hover, :has(.content-card__title:focus-visible)),
+  .ranking-card:is(:hover, :has(.ranking-card__link:focus-visible)) .ranking-card__poster) > .cover {
+  --cover-hover-lift: var(--motion-lift);
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.catalog-page:not([hidden]), .continue-view, .statistics > .library__header,
+    .links-view > :is(.library__header, .links-tabs, [role="tabpanel"]:not([hidden])),
+    .settings > .library__header, .settings__nav, .settings__content > *,
+    .series-page > :is(.series-composition:not([hidden]), .content-detail)) {
+    animation: view-enter var(--motion-normal) var(--ease-out);
+  }
+  :is(.catalog-page[data-favorites-view="true"], .links-view > [data-alternate-entrance="true"]):not([hidden]) {
+    animation-name: view-reenter;
+  }
+  .statistics .insight-panels { animation: chart-enter var(--motion-normal) var(--ease-out); }
+
+  :is(.modal[open], .entry-actions[open] .entry-actions__items, .catalog-card__menu-actions, .link-card__menu-actions) {
+    animation: overlay-enter var(--motion-overlay) var(--ease-out);
+  }
+  .modal[open]::backdrop { animation: backdrop-enter var(--motion-overlay) var(--ease-out); }
+
+  :is(.content-card__links, .catalog-toolbar__advanced):not([hidden]) {
+    animation: disclosure-fade var(--motion-normal) var(--ease-out);
+  }
+  .description-disclosure [data-disclosure] { animation: disclosure-fade var(--motion-normal) var(--ease-out); }
+  .watch__progress-fill { transition: scale var(--motion-normal) var(--ease-out); }
+
+  :is(.content-card__top, .continue-card, .ranking-card__poster) > .cover {
+    transition: translate var(--motion-fast) var(--ease-out);
+    translate: 0 var(--cover-hover-lift, 0px);
+  }
+
+  /* Keep theme interpolation on the shell and the main reading surfaces. */
+  :where(:root, body, .sidebar, .workspace__tabs, .settings__nav, .settings__panel,
+    .insight-panel, .insight-metrics > div, .content-detail__progress, .continue-card, .link-card, .link-series-card) {
+    transition: background-color var(--motion-normal) var(--ease-in-out),
+      border-color var(--motion-normal) var(--ease-in-out), color var(--motion-normal) var(--ease-in-out);
+  }
+
+  @supports (interpolate-size: allow-keywords) {
+    :is(.content-card__links, .catalog-toolbar__advanced):not([hidden]) {
+      interpolate-size: allow-keywords;
+      animation-name: disclosure-expand;
+    }
+    .description-disclosure [data-disclosure] { interpolate-size: allow-keywords; }
+    .description-disclosure [data-disclosure="expand"] { animation-name: description-expand; }
+    .description-disclosure [data-disclosure="collapse"] { animation-name: description-collapse; }
+
+    @supports selector(::details-content) {
+      :is(.media-link-disclosure, .filter-bar__genres, .settings-danger)[open]::details-content {
+        interpolate-size: allow-keywords;
+        animation: disclosure-expand var(--motion-normal) var(--ease-out);
+      }
+    }
+  }
+}

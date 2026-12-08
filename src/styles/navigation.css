@@ -1,0 +1,238 @@
+.app {
+  --navigation-size: var(--navigation-expanded);
+  --poster-width: 12rem;
+  display: grid;
+  grid-template-columns: var(--navigation-size) minmax(0, 1fr);
+  min-block-size: 100dvh;
+}
+.app[data-sidebar="compact"], .app[data-narrow="true"] { --navigation-size: var(--navigation-rail); }
+.app[data-cover-size="small"] { --poster-width: 9rem; }
+.app[data-cover-size="large"] { --poster-width: 15rem; }
+
+.interface-icon {
+  display: inline-block;
+  inline-size: 1.15em;
+  block-size: 1.15em;
+  flex: none;
+  vertical-align: -.15em;
+}
+
+.sidebar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: calc(var(--layer-sticky) + 2);
+  align-self: start;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-5) var(--space-1);
+  block-size: 100dvh;
+  padding: var(--space-4) var(--space-2) var(--space-3);
+  background: var(--rail);
+  border-inline-end: 1px solid var(--border);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  padding-inline-start: var(--space-2);
+  gap: var(--space-2);
+  font: var(--weight-strong) var(--text-section) / 1 var(--font-heading);
+  letter-spacing: -.035em;
+}
+.brand__mark { inline-size: 1.75rem; block-size: 1.75rem; flex: none; object-fit: contain; }
+.brand__name { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; }
+.sidebar__toggle {
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0;
+  color: var(--muted);
+  border-color: transparent;
+  background: transparent;
+}
+.sidebar nav { grid-column: 1 / -1; align-self: stretch; min-block-size: 0; }
+.sidebar__list {
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+  block-size: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sidebar__link:last-child { margin-block-start: auto; padding-block-start: var(--space-2); border-block-start: 1px solid var(--border); }
+.sidebar__link button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  text-align: start;
+  inline-size: 100%;
+  min-block-size: 2.6rem;
+  padding: .45rem .65rem;
+  gap: .6rem;
+  color: var(--muted);
+  background: transparent;
+  border-color: transparent;
+  font-size: var(--text-ui);
+}
+.sidebar__link .interface-icon { font-size: 1rem; }
+.sidebar__label { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sidebar__link button:hover:not(:disabled) { color: var(--text); background: var(--surface-hover); }
+.sidebar__link button:active:not(:disabled) { background: var(--surface-pressed); }
+.sidebar__link button:has([data-icon="library"]) { --nav-accent: var(--arka-library); }
+.sidebar__link button:has([data-icon="favorites"]) { --nav-accent: var(--arka-favorite); }
+.sidebar__link button:has([data-icon="continueWatching"]) { --nav-accent: var(--arka-continue); }
+.sidebar__link button:has([data-icon="links"]) { --nav-accent: var(--arka-links); }
+.sidebar__link button:has([data-icon="statistics"]) { --nav-accent: var(--arka-statistics); }
+.sidebar__link button:has([data-icon="settings"]) { --nav-accent: var(--arka-settings); }
+.sidebar__link .interface-icon { color: var(--nav-accent, currentColor); }
+.sidebar__link button[aria-current] {
+  color: var(--nav-accent);
+  background: color-mix(in srgb, var(--rail), var(--nav-accent) 16%);
+  font-weight: var(--weight-strong);
+}
+.sidebar__link button[aria-current]::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block: 24%;
+  inline-size: 2px;
+  border-radius: var(--radius-round);
+  background: currentColor;
+}
+.sidebar__tooltip {
+  display: none;
+  position: absolute;
+  inset-inline-start: calc(100% + .4rem);
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  inline-size: max-content;
+  max-inline-size: 12rem;
+  padding: .3rem var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface-elevated);
+  color: var(--text);
+  box-shadow: var(--shadow-overlay);
+  pointer-events: none;
+}
+.sidebar__link button:is(:hover, :focus-visible) .sidebar__tooltip { display: block; }
+
+.app[data-sidebar="compact"] .sidebar {
+  grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr);
+  justify-items: stretch;
+  gap: var(--space-2);
+}
+.app[data-sidebar="compact"] :is(.brand, .sidebar__toggle) { justify-self: center; padding: 0; }
+.app[data-sidebar="compact"] :is(.brand__name, .sidebar__label) { display: none; }
+.app[data-sidebar="compact"] .sidebar__link button { justify-content: center; padding-inline: 0; }
+.app[data-sidebar="compact"] .sidebar__toggle .interface-icon { scale: -1 1; }
+.app[data-narrow="true"][data-sidebar="expanded"] .sidebar {
+  inline-size: min(13rem, calc(100vw - 1rem));
+  box-shadow: var(--shadow-overlay);
+}
+@media (max-width: 780px) {
+  /* Apply the narrow geometry during resize, before React receives the media-query event. */
+  .app:has(.library.settings, .library.statistics) { --navigation-size: var(--navigation-rail); }
+  .app[data-sidebar="expanded"]:has(.library.settings, .library.statistics) .sidebar {
+    inline-size: min(13rem, calc(100vw - 1rem));
+    box-shadow: var(--shadow-overlay);
+  }
+}
+@media (max-height: 445px) {
+  .sidebar { padding-block: var(--space-2); gap: var(--space-2); }
+  .sidebar__link button { min-block-size: 2.2rem; }
+}
+@media (max-height: 340px) {
+  .sidebar nav { overflow-y: auto; }
+  .sidebar__list { min-block-size: max-content; }
+}
+
+.workspace__tabs {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--layer-sticky);
+  align-items: end;
+  display: flex;
+  gap: .16rem;
+  min-inline-size: 0;
+  padding: .32rem clamp(.6rem, 2.4vw, 2rem) 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  border-block-end: 1px solid var(--border);
+  background: var(--rail);
+}
+.work-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  max-inline-size: min(15rem, 73%);
+  min-inline-size: 0;
+  min-block-size: 2.45rem;
+  border: 1px solid transparent;
+  border-block-end: 0;
+  border-start-start-radius: var(--radius-control);
+  border-start-end-radius: var(--radius-control);
+}
+.work-tab:has([aria-current]) {
+  color: var(--text);
+  border-color: var(--border);
+  background: var(--surface-elevated);
+}
+.work-tab:has([aria-current])::after {
+  content: "";
+  position: absolute;
+  inset: auto .45rem 0;
+  block-size: 2px;
+  border-radius: var(--radius-round);
+  background: var(--accent);
+  pointer-events: none;
+}
+.work-tab:hover:not(:has([aria-current])) { background: var(--surface); }
+.work-tab :is(.work-tab__label, .work-tab__close) {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+}
+.work-tab .work-tab__label {
+  display: flex;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  align-items: center;
+  text-align: start;
+  gap: .45rem;
+  font-size: var(--text-ui);
+  padding: .4rem .5rem .4rem .7rem;
+}
+.work-tab--root .work-tab__label { padding-inline-end: .8rem; }
+.work-tab--root .interface-icon { color: var(--accent); }
+.work-tab__label span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.work-tab .work-tab__label[aria-current] { color: var(--text); font-weight: var(--weight-strong); }
+.work-tab .work-tab__close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 1.7rem;
+  block-size: 1.7rem;
+  padding: 0;
+  margin-inline-end: .18rem;
+  font-size: .78rem;
+}
+.work-tab .work-tab__close:hover { color: var(--text); background: var(--surface-hover); }
+.work-tab :is(.work-tab__label, .work-tab__close):focus-visible { outline-offset: -2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .work-tab { transition: background-color var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out); }
+  @media (width > 780px) {
+    .app { transition: grid-template-columns var(--motion-normal) var(--ease-out); }
+  }
+  @media (max-width: 780px) {
+    .app[data-sidebar="compact"] .sidebar { inline-size: var(--navigation-rail); }
+    .sidebar { transition: inline-size var(--motion-normal) var(--ease-out),
+      background-color var(--motion-normal) var(--ease-in-out), border-color var(--motion-normal) var(--ease-in-out); }
+  }
+}
+:root { scroll-padding-block-start: 3.3rem; }

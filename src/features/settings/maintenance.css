@@ -1,0 +1,15 @@
+.maintenance { display: grid; gap: var(--space-3); }
+.maintenance__status { padding: .55rem .7rem; border-inline-start: 3px solid var(--status-finished); background: var(--canvas); }
+.maintenance__status[data-status="issues"] { border-color: var(--error); }
+.maintenance__status[data-status="unavailable"] { border-color: var(--accent); }
+.maintenance__groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-3);
+}
+.maintenance__group { min-width: 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .7rem; }
+.maintenance__group h3 { font-size: .98rem; margin: 0 0 .55rem; }
+.maintenance__group dl { display: grid; gap: .45rem; margin: 0; }
+.maintenance__group dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .15rem .7rem; }
+.maintenance__group dt { color: var(--muted); font-size: var(--text-ui); }
+.maintenance__group dd { margin: 0; font-size: var(--text-ui); font-weight: var(--weight-medium); overflow-wrap: anywhere; }

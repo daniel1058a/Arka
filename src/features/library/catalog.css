@@ -1,0 +1,240 @@
+.catalog-page, .banner-preview__reference {
+  --catalog-gutter: clamp(.75rem, calc(3.15 * var(--catalog-viewport-unit, 1vw)), 3.25rem);
+}
+.library.catalog-page {
+  max-inline-size: var(--workspace-wide-max);
+  padding: clamp(1rem, 2.7vw, 2.1rem) var(--catalog-gutter) var(--gap);
+}
+.catalog-page__header {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25rem var(--space-3);
+  margin-block-end: var(--space-3);
+}
+.catalog-page__header h1 {
+  font-size: clamp(1.55rem, 2.3vw, 2.3rem);
+  line-height: var(--leading-tight);
+  letter-spacing: -.045em;
+}
+.catalog-page__header p { color: var(--muted); font-size: var(--text-ui); font-variant-numeric: tabular-nums; }
+
+.catalog-toolbar { min-inline-size: 0; }
+.catalog-toolbar__controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.catalog-toolbar__controls :is(button, select) { min-block-size: 2.45rem; }
+.catalog-toolbar__controls > :is(.primary, .catalog-toolbar__filter) {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  font-size: var(--text-ui);
+}
+.catalog-toolbar__search {
+  display: flex;
+  align-items: center;
+  flex: 1 1 12rem;
+  min-inline-size: 0;
+  min-block-size: 2.45rem;
+  gap: .55rem;
+  padding-inline: .7rem .35rem;
+  color: var(--muted);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+.catalog-toolbar__search:focus-within { border-color: var(--focus); outline: 2px solid var(--focus); outline-offset: 2px; }
+.catalog-toolbar__search input { flex: 1 1 0; inline-size: 100%; border: 0; background: transparent; font-size: var(--text-ui); }
+.catalog-toolbar__search input:focus-visible { outline: 0; }
+.catalog-toolbar__filter[aria-expanded="true"] { color: var(--accent); border-color: var(--accent); background: var(--accent-tint); }
+.catalog-toolbar__badge {
+  min-inline-size: 1.2rem;
+  padding-inline: .2rem;
+  text-align: center;
+  border-radius: var(--radius-round);
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+.catalog-toolbar__sort, .catalog-toolbar__direction {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  gap: var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-ui);
+}
+.catalog-toolbar__sort > span { white-space: nowrap; }
+.catalog-toolbar__sort select { min-inline-size: 0; max-inline-size: 100%; }
+.catalog-toolbar__advanced:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-block-start: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: var(--text-ui);
+}
+.catalog-toolbar__genres { flex: 1 1 22rem; min-inline-size: 0; border: 0; padding: 0; margin: 0; }
+.catalog-toolbar__genres > legend { color: var(--muted); font-weight: var(--weight-medium); }
+.catalog-toolbar__genres .field { justify-items: start; margin-block-start: var(--space-2); }
+.catalog-toolbar__constraints { display: grid; align-content: start; gap: .65rem; min-inline-size: 0; }
+.catalog-toolbar__results {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-block: .35rem;
+  gap: .15rem var(--space-2);
+  border-block-end: 1px solid var(--border);
+  font-size: var(--text-ui);
+  color: var(--muted);
+}
+.catalog-toolbar__results button { padding: .22rem .35rem; font-size: var(--text-sm); }
+
+.catalog-page .catalog-page__grid {
+  --catalog-cover-width: max(7rem, calc(var(--poster-width) - 1.5rem));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--catalog-cover-width)), 1fr));
+  gap: clamp(.7rem, 1.55vw, 1.3rem);
+  margin-block: var(--space-3) 0;
+}
+/* Keep the catalog DOM and semantics intact, but defer offscreen cards in
+   very large libraries on Chromium/WebView2. */
+.catalog-page .catalog-page__grid[data-large="true"] > .catalog-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 23rem;
+}
+.catalog-card {
+  min-inline-size: 0;
+  position: relative;
+}
+.catalog-card:has(details[open]) { z-index: var(--layer-menu); }
+.catalog-card__art, .catalog-card__art .cover { border-radius: var(--radius); }
+.catalog-card__art {
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-raised);
+  outline: 1px solid var(--border);
+  outline-offset: -1px;
+  isolation: isolate;
+}
+.catalog-card:has(.catalog-card__open:not(:disabled)):is(:hover, :has(.catalog-card__open:focus-visible)) .catalog-card__art {
+  --cover-hover-lift: var(--motion-lift);
+  outline-color: var(--accent);
+}
+.catalog-card__open {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+}
+.catalog-card__open:is(:hover, :active):not(:disabled) { background: transparent; }
+.catalog-card__open:focus-visible { outline-offset: -4px; }
+.catalog-card .catalog-card__favorite {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: .42rem;
+  inset-inline-end: .42rem;
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  pointer-events: none;
+  border-radius: var(--radius-control);
+  background: var(--picture-control);
+  color: var(--arka-favorite);
+}
+.catalog-card__info {
+  position: relative;
+  display: grid;
+  gap: .35rem;
+  padding: .65rem 1.8rem .35rem .16rem;
+  min-inline-size: 0;
+  min-block-size: 4.4rem;
+}
+.catalog-card__info h2 { min-inline-size: 0; font-size: var(--text-base); line-height: var(--leading-tight); }
+.catalog-card__title {
+  display: block;
+  inline-size: 100%;
+  padding: 0;
+  text-align: start;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border: 0;
+  color: var(--text);
+  background: transparent;
+  font-weight: var(--weight-strong);
+}
+.catalog-card__title:hover:not(:disabled) { background: transparent; color: var(--accent); }
+.catalog-card__metadata { min-inline-size: 0; display: grid; justify-items: start; gap: .12rem; }
+.catalog-card__metadata .rating { color: var(--star-fill); font-size: var(--text-sm); }
+.catalog-card__metadata p {
+  max-inline-size: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.catalog-card__menu { position: absolute; inset-block-start: .4rem; inset-inline-end: 0; }
+.catalog-card__menu summary {
+  display: grid;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border-radius: var(--radius-control);
+  list-style: none;
+  cursor: pointer;
+  color: var(--muted);
+}
+.catalog-card__menu summary::-webkit-details-marker { display: none; }
+.catalog-card__menu summary:hover, .catalog-card__menu[open] summary { background: var(--surface-hover); color: var(--text); }
+.catalog-card__menu-actions {
+  position: absolute;
+  inset-block-start: calc(100% + .25rem);
+  inset-inline-end: 0;
+  display: grid;
+  gap: .2rem;
+  inline-size: max-content;
+  max-inline-size: min(12rem, calc(100vw - 5.25rem));
+  padding: .35rem;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-overlay);
+}
+.catalog-card__menu-actions button { text-align: start; font-size: var(--text-sm); overflow-wrap: anywhere; }
+.catalog-page__empty { margin-block-start: var(--space-4); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .catalog-card__art {
+    transition: translate var(--motion-fast) var(--ease-out), outline-color var(--motion-fast) var(--ease-out);
+    translate: 0 var(--cover-hover-lift, 0px);
+  }
+}
+
+@media (max-width: 550px) {
+  .catalog-page .catalog-page__grid { --catalog-cover-width: max(6.2rem, calc(var(--poster-width) * .64)); }
+  .catalog-toolbar__controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .catalog-toolbar__search { grid-column: 1 / -1; }
+  .catalog-toolbar__controls > .primary { justify-content: center; padding-inline: var(--space-2); font-size: var(--text-sm); }
+  .catalog-toolbar__sort > span { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  .catalog-toolbar__sort select, .catalog-toolbar__direction select { inline-size: 100%; }
+}
+@media (forced-colors: active) {
+  .sidebar__link button[aria-current], .work-tab:has([aria-current]), .catalog-toolbar__filter[aria-expanded="true"] {
+    outline: 2px solid Highlight; outline-offset: -2px;
+  }
+}

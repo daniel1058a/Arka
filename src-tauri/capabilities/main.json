@@ -1,0 +1,16 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "Diagnóstico y catálogo desde la ventana local de MyList",
+  "local": true,
+  "windows": ["main"],
+  "permissions": [
+    "core:window:allow-is-visible", "core:window:allow-is-minimized",
+    "core:event:allow-listen", "core:event:allow-unlisten",
+    "allow-storage-health", "allow-catalog-list", "allow-catalog-preferences", "allow-series-save", "allow-series-favorite", "allow-series-delete",
+    "allow-content-list", "allow-content-save", "allow-content-delete", "allow-content-reorder",
+    "allow-media-link-change", "allow-media-link-open", "allow-media-link-library", "allow-media-link-reorder", "allow-media-link-recency",
+    "allow-watch-update", "allow-catalog-taxonomy",
+    "allow-library-statistics", "allow-continue-watching", "allow-backup-access", "allow-library-maintenance"
+  ]
+}
